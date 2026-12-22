@@ -1,0 +1,2 @@
+## Hungry Flappy Bird
+Flappy bird is hungry and columns are made of chocolates, she want to eat but if she does, she dies. You somehow have to make her go forward without letting her eat chocolate column

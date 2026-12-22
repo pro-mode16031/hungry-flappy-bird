@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hungry Flappy Bird</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            overflow-y: hidden;
+            overflow-x: hidden;
+        }
+
+        #playground {
+            position: relative;
+        }
+
+        .flappy-bird {
+            position: absolute;
+            top: 50%;
+            left: 0%;
+            height: 20px;
+            width: 20px;
+            background-color: aqua;
+        }
+
+        #columns {
+            position: absolute;
+        }
+
+        .column {
+            position: absolute;
+            background-color: rgb(87, 24, 24);
+            width: 2vw;
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="playgroud">
+        <div id="flappy-bird"></div>
+        <div id="columns"></div>
+    </div>
+
+    <script>
+        let columns = document.getElementById("columns");
+        let flappy_bird = document.getElementById("flappy-bird");
+    
+        for(let i = 0; i <= 10; i++) {
+            let column = document.createElement("div");
+            column.classList.add(`column`);
+            let new_h = (Math.random()*(0.8-0.4)+0.4)*100;
+            column.style.height = `${new_h}vh`;
+            let is_top = Math.random() < 0.5;
+            if(!is_top) {
+                column.style.top = `${100-new_h}vh`;
+            }
+            column.style.left = `${10*i+5}vw`;
+            columns.appendChild(column);
+        }
+
+        document.body.addEventListener("keydown", (e)=>{
+            if(e.key=="l"){
+
+            }
+        })
+    </script>
+</body>
+</html>
